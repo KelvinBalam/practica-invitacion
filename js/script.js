@@ -10,40 +10,61 @@ const btnAbrir = document.getElementById('btnAbrir'); // Botón "Abrir Invitaci�
 const btnMusica = document.getElementById('btnMusica'); // Botón flotante de música
 const btnPlayCard = document.getElementById('btnPlayCard'); // Botón play del reproductor
 const ondasAudio = document.getElementById('ondasAudio'); // Barritas de audio animadas
-const audio = document.getElementById('musicaFondo'); // Será null si no has descomentado el <audio>
 
-// Variable booleana para simular encendido/apagado aunque no tengas MP3 todavía
-let reproduciendo = false;
+// ==========================================
+// AUDIO REAL EN MP3 CON FADE-IN SUAVE
+// ==========================================
 
-// Función central para activar o pausar el estado de música
+const audio = document.getElementById('musicaFondo'); // Referencia al elemento <audio>
+let reproduciendo = false;                           // Estado actual del reproductor
+let intervaloFade = null;                            // Guarda el temporizador del volumen
+
+// Función que sube el volumen gradualmente de 0 a 0.6
+function fadeInAudio() {
+    clearInterval(intervaloFade); // Limpia cualquier fade anterior
+    audio.volume = 0;             // Empieza en silencio
+    audio.play().catch(err => console.log('Autoplay bloqueado:', err)); // Inicia reproducción
+
+    let vol = 0;
+    intervaloFade = setInterval(() => {
+        if (vol < 0.6) {
+            vol += 0.05;                           // Sube 5% cada 150ms
+            audio.volume = Math.min(vol, 0.6);     // Tope máximo en 60% de volumen
+        } else {
+            clearInterval(intervaloFade);          // Detiene el intervalo al llegar al tope
+        }
+    }, 150);
+}
+
+// Función central para reproducir o pausar y sincronizar animaciones
 function alternarMusica() {
-    reproduciendo = !reproduciendo; // Invierte el estado (true <-> false)
-
-    if (reproduciendo) {
-        // Si está reproduciendo: activa animaciones visuales y reproduce si existe el <audio>
-        ondasAudio.classList.add('activas');
-        btnMusica.classList.add('girando');
-        btnPlayCard.textContent = '❚❚'; // Cambia el ícono a pausa
-        if (audio) audio.play().catch(err => console.log('Audio bloqueado:', err));
+    if (!reproduciendo) {
+        reproduciendo = true;
+        ondasAudio.classList.add('activas');     // Anima las barritas de sonido
+        btnMusica.classList.add('girando');      // Gira el botón flotante
+        btnPlayCard.textContent = '❚❚';          // Cambia el ícono a pausa
+        fadeInAudio();                           // Inicia el audio con fade-in
     } else {
-        // Si está en pausa: detiene animaciones y pausa el <audio>
-        ondasAudio.classList.remove('activas');
-        btnMusica.classList.remove('girando');
-        btnPlayCard.textContent = '▶'; // Cambia el ícono a play
-        if (audio) audio.pause();
+        reproduciendo = false;
+        clearInterval(intervaloFade);            // Detiene el fade si estaba subiendo
+        ondasAudio.classList.remove('activas');  // Detiene las barritas
+        btnMusica.classList.remove('girando');   // Detiene el giro del botón flotante
+        btnPlayCard.textContent = '▶';           // Cambia el ícono a play
+        audio.pause();                           // Pausa la canción
     }
 }
 
-// Evento clic en "Abrir Invitación"
+// Evento clic en "Abrir Invitación" (desbloquea el audio en celulares)
 btnAbrir.addEventListener('click', () => {
-    pantallaBienvenida.classList.add('cerrada'); // Desvanece la pantalla inicial
-    btnMusica.classList.remove('oculto'); // Muestra el botón flotante de música
-    if (!reproduciendo) alternarMusica(); // Inicia la música/animación automáticamente
+    pantallaBienvenida.classList.add('cerrada'); // Desvanece la portada
+    btnMusica.classList.remove('oculto');        // Muestra el botón flotante
+    if (!reproduciendo) alternarMusica();        // Arranca la canción automáticamente
 });
 
-// Permite pausar o reanudar desde cualquiera de los dos botones
+// Permite controlar la música desde el botón flotante o desde la tarjeta
 btnMusica.addEventListener('click', alternarMusica);
 btnPlayCard.addEventListener('click', alternarMusica);
+
 
 // Configuración del carrusel interactivo con Swiper.js
 const swiper = new Swiper('.mi-carrusel', {
