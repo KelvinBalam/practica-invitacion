@@ -212,3 +212,73 @@ body {
     position: relative;     /* Necesario para que z-index funcione */
     z-index: 1;             /* Un nivel arriba del canvas (0) */
 }
+
+/* ==========================================
+   ESTILOS: LIGHTBOX DE LA GALERÍA
+   ========================================== */
+
+/* Indica visualmente que las fotos del carrusel se pueden tocar/clicar */
+.mi-carrusel .swiper-slide img {
+    cursor: pointer;                  /* Muestra la manita al pasar el mouse */
+    transition: transform 0.3s ease;  /* Suavidad si aplicas hover */
+}
+.mi-carrusel .swiper-slide img:hover {
+    transform: scale(1.02);           /* Ligero zoom al pasar el cursor en PC */
+}
+
+/* Fondo oscuro que cubre toda la pantalla */
+.lightbox {
+    position: fixed;                          /* Fijo encima de toda la página */
+    inset: 0;                                 /* Ocupa el 100% de ancho y alto */
+    background: rgba(15, 2, 2, 0.92);         /* Vino casi negro semitransparente */
+    backdrop-filter: blur(6px);               /* Efecto borroso detrás de la foto */
+    display: flex;                            /* Flexbox para centrar la foto */
+    align-items: center;                      /* Centra verticalmente */
+    justify-content: center;                  /* Centra horizontalmente */
+    padding: 20px;                            /* Margen de seguridad en celular */
+    z-index: 2000;                            /* Por encima de la bienvenida y los destellos */
+    opacity: 0;                               /* Oculto inicialmente */
+    pointer-events: none;                     /* No bloquea clics mientras está oculto */
+    transition: opacity 0.35s ease;           /* Aparición y cierre suaves */
+}
+
+/* Clase que se agrega con JavaScript para mostrar el lightbox */
+.lightbox.activo {
+    opacity: 1;                               /* Totalmente visible */
+    pointer-events: auto;                     /* Ahora sí recibe clics */
+}
+
+/* Estilo de la foto ampliada */
+.lightbox-img {
+    max-width: 92%;                           /* Nunca se sale del ancho de la pantalla */
+    max-height: 85vh;                         /* Deja aire arriba y abajo */
+    object-fit: contain;                      /* Mantiene la proporción original sin recortar */
+    border-radius: 12px;                      /* Bordes redondeados */
+    border: 1px solid var(--dorado);          /* Marco dorado elegante */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);/* Sombra para dar profundidad */
+    transform: scale(0.92);                   /* Inicia ligeramente más pequeña */
+    transition: transform 0.35s ease;         /* Animación de zoom al abrir */
+}
+
+/* Cuando el lightbox está activo, la imagen llega a su tamaño normal */
+.lightbox.activo .lightbox-img {
+    transform: scale(1);
+}
+
+/* Botón circular dorado para cerrar */
+.lightbox-cerrar {
+    position: absolute;                       /* Ubicado en la esquina superior derecha */
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;                       /* Círculo perfecto */
+    border: 1px solid var(--dorado);          /* Borde dorado */
+    background: var(--bg-tarjeta);            /* Fondo vino */
+    color: var(--dorado-claro);               /* X dorada */
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

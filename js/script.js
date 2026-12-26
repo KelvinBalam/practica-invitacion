@@ -168,3 +168,46 @@ function animarDestellos() {
 
 // Arranca la animación
 animarDestellos();
+
+// ==========================================
+// EFECTO: LIGHTBOX PARA FOTOS DEL CARRUSEL
+// ==========================================
+
+// Referencias a los elementos del lightbox en el DOM
+const lightbox = document.getElementById('lightbox');               // Fondo oscuro
+const imagenLightbox = document.getElementById('imagenLightbox');   // Etiqueta <img> ampliada
+const cerrarLightbox = document.getElementById('cerrarLightbox');   // Botón ✕
+const fotosCarrusel = document.querySelectorAll('.mi-carrusel .swiper-slide img'); // Todas las fotos
+
+// Recorre cada foto del carrusel y le agrega el evento clic
+fotosCarrusel.forEach(foto => {
+    foto.addEventListener('click', () => {
+        imagenLightbox.src = foto.src;          // Copia la ruta de la foto tocada
+        imagenLightbox.alt = foto.alt;          // Copia su texto alternativo
+        lightbox.classList.add('activo');       // Muestra el lightbox con animación
+        lightbox.setAttribute('aria-hidden', 'false'); // Accesibilidad
+    });
+});
+
+// Función reutilizable para cerrar el lightbox
+function ocultarLightbox() {
+    lightbox.classList.remove('activo');      // Oculta el lightbox con transición
+    lightbox.setAttribute('aria-hidden', 'true');  // Accesibilidad
+}
+
+// Cerrar al hacer clic en el botón ✕
+cerrarLightbox.addEventListener('click', ocultarLightbox);
+
+// Cerrar si el usuario toca el fondo oscuro (fuera de la foto)
+lightbox.addEventListener('click', (evento) => {
+    if (evento.target === lightbox) {
+        ocultarLightbox();
+    }
+});
+
+// Cerrar al presionar la tecla Escape en computadora
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && lightbox.classList.contains('activo')) {
+        ocultarLightbox();
+    }
+});

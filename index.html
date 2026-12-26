@@ -20,6 +20,12 @@
 </head>
 <body>
 
+<!-- LIGHTBOX (Visor de foto en pantalla completa) -->
+<div id="lightbox" class="lightbox" aria-hidden="true"> <!-- Fondo oscuro oculto por defecto -->
+    <button id="cerrarLightbox" class="lightbox-cerrar" aria-label="Cerrar foto">✕</button> <!-- Botón X para cerrar -->
+    <img id="imagenLightbox" class="lightbox-img" src="" alt="Vista ampliada"> <!-- Aquí se cargará la foto seleccionada -->
+</div> <!-- Cierra lightbox -->
+
 <!-- Etiqueta de audio en loop (descomenta y pon tu archivo mp3 cuando quieras probar sonido real) -->
 <!-- <audio id="musicaFondo" loop preload="auto"><source src="assets/audio/cancion.mp3" type="audio/mpeg"></audio> -->
 <body>
@@ -116,6 +122,7 @@
         <p class="etiqueta-seccion">03 / LA GALERÍA</p> <!-- Número de sección -->
         <h2 class="titulo-cursivo mediano">Mis Momentos</h2> <!-- Título -->
         <p class="texto-cursivo-suave">Pequeños recuerdos de una gran historia.</p> <!-- Subtítulo -->
+        <p class="DESLIZA O TOCA UNA FOTO PARA AMPLIAR"</p>
 
         <!-- Estructura obligatoria de Swiper.js -->
         <div class="swiper mi-carrusel"> <!-- Contenedor principal del carrusel -->
@@ -174,5 +181,6 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> <!-- Carga Swiper -->
 <!-- Tu archivo JavaScript -->
 <script src="js/script.js"></script> <!-- Carga la lógica personalizada -->
+
 </body>
 </html>
