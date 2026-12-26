@@ -89,3 +89,82 @@ function actualizarContador() {
 // Ejecuta inmediatamente al cargar y repite cada 1000 ms (1 segundo)
 actualizarContador();
 setInterval(actualizarContador, 1000);
+
+// ==========================================
+// EFECTO: DESTELLOS DORADOS FLOTANDO
+// ==========================================
+
+// Obtiene el elemento <canvas> del HTML
+const canvas = document.getElementById('canvasDestellos');
+// Obtiene el contexto 2D para poder dibujar círculos y brillos
+const ctx = canvas.getContext('2d');
+
+// Función para ajustar el tamaño del canvas al tamaño real de la ventana
+function ajustarCanvas() {
+    canvas.width = window.innerWidth;   // Igual al ancho de la pantalla
+    canvas.height = window.innerHeight; // Igual al alto de la pantalla
+}
+
+// Ajusta el tamaño al cargar la página
+ajustarCanvas();
+// Vuelve a ajustar si el usuario gira el celular o cambia el tamaño de la ventana
+window.addEventListener('resize', ajustarCanvas);
+
+// Arreglo donde guardaremos todos los destellos
+const destellos = [];
+// Cantidad total de partículas (puedes bajar a 25 si quieres algo más sutil)
+const cantidadDestellos = 45;
+
+// Crea cada destello con posición, tamaño, velocidad y opacidad aleatoria
+for (let i = 0; i < cantidadDestellos; i++) {
+    destellos.push({
+        x: Math.random() * canvas.width,       // Posición horizontal aleatoria
+        y: Math.random() * canvas.height,      // Posición vertical aleatoria
+        radio: Math.random() * 2.2 + 0.8,      // Tamaño entre 0.8px y 3px
+        velocidadY: Math.random() * 0.4 + 0.15,// Velocidad suave hacia arriba
+        velocidadX: (Math.random() - 0.5) * 0.3,// Ligero vaivén hacia los lados
+        opacidad: Math.random(),               // Nivel inicial de transparencia
+        parpadeo: Math.random() * 0.015 + 0.005// Qué tan rápido brilla y se atenúa
+    });
+}
+
+// Función principal que dibuja y actualiza cada fotograma
+function animarDestellos() {
+    // Limpia el dibujo del fotograma anterior
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Recorre cada destello para actualizarlo y dibujarlo
+    for (let i = 0; i < destellos.length; i++) {
+        const d = destellos[i]; // Referencia corta al destello actual
+
+        // Mueve el destello lentamente hacia arriba y ligeramente a los lados
+        d.y -= d.velocidadY;
+        d.x += d.velocidadX;
+
+        // Efecto de parpadeo suave (sube y baja la opacidad)
+        d.opacidad += d.parpadeo;
+        if (d.opacidad >= 1 || d.opacidad <= 0.15) {
+            d.parpadeo = -d.parpadeo; // Invierte la dirección del brillo
+        }
+
+        // Si el destello sale por arriba, lo reubica abajo para que nunca se acaben
+        if (d.y < -10) {
+            d.y = canvas.height + 10;
+            d.x = Math.random() * canvas.width;
+        }
+
+        // Dibuja el círculo dorado con un halo de brillo suave
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.radio, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 229, 171, ${d.opacidad})`; // Color dorado claro (#f3e5ab)
+        ctx.shadowBlur = 8;                                   // Difuminado del brillo
+        ctx.shadowColor = '#d4af37';                          // Color del resplandor (#d4af37)
+        ctx.fill();
+    }
+
+    // Vuelve a llamar a la función en el siguiente frame (~60 veces por segundo)
+    requestAnimationFrame(animarDestellos);
+}
+
+// Arranca la animación
+animarDestellos();

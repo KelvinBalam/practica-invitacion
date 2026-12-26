@@ -195,3 +195,20 @@ body {
 .nombre-lugar { font-size: 1.25rem; margin-bottom: 18px; } /* Nombre del lugar */
 .icono-sobre { font-size: 2rem; color: var(--dorado-claro); margin-bottom: 8px; } /* Ícono de sobre */
 .pie-pagina { font-size: 0.75rem; letter-spacing: 3px; color: var(--dorado-claro); margin-top: 24px; opacity: 0.8; } /* Texto inferior */
+
+/* Posiciona el lienzo de destellos fijo detrás de toda la invitación */
+.canvas-destellos {
+    position: fixed;        /* Fijo en la ventana aunque hagas scroll */
+    top: 0;                 /* Pegado arriba */
+    left: 0;                /* Pegado a la izquierda */
+    width: 100%;            /* Ancho completo de la pantalla */
+    height: 100%;           /* Alto completo de la pantalla */
+    pointer-events: none;   /* Permite hacer clic en botones que estén encima */
+    z-index: 0;             /* Queda al fondo, detrás de las tarjetas y textos */
+}
+
+/* Asegura que el contenido principal quede por encima de los destellos */
+.contenedor {
+    position: relative;     /* Necesario para que z-index funcione */
+    z-index: 1;             /* Un nivel arriba del canvas (0) */
+}
