@@ -1,0 +1,176 @@
+<!DOCTYPE html> <!-- Indica que el documento usa HTML5 -->
+<html lang="es"> <!-- Define el idioma de la página en español -->
+<head>
+    <meta charset="UTF-8"> <!-- Permite usar acentos y la letra ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que se adapte a pantallas de celular -->
+    <title>Práctica Invitación - XV Años</title> <!-- Título en la pestaña del navegador -->
+
+    <!-- Fuentes de Google Fonts iguales a tu diseño de Figma -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- CSS de la librería AOS para animaciones al hacer scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- CSS de la librería Swiper para el carrusel táctil -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Enlace a tu propia hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Etiqueta de audio en loop (descomenta y pon tu archivo mp3 cuando quieras probar sonido real) -->
+<!-- <audio id="musicaFondo" loop preload="auto"><source src="assets/audio/cancion.mp3" type="audio/mpeg"></audio> -->
+
+<!-- PANTALLA DE BIENVENIDA (Overlay inicial) -->
+<div id="pantallaBienvenida" class="bienvenida"> <!-- Capa que cubre toda la pantalla al entrar -->
+    <div class="bienvenida-contenido"> <!-- Contenedor centrado del texto y botón -->
+        <p class="subtitulo-chico">PRÁCTICA · XV AÑOS</p> <!-- Etiqueta superior -->
+        <h1 class="titulo-cursivo">Erika Danae</h1> <!-- Nombre en cursiva dorada -->
+        <p class="frase-bienvenida">Cada historia tiene un capítulo inolvidable. Este es el mío.</p> <!-- Frase de introducción -->
+        <button id="btnAbrir" class="btn-dorado">Abrir Invitación</button> <!-- Botón que oculta la portada y activa animaciones -->
+    </div> <!-- Cierra bienvenida-contenido -->
+</div> <!-- Cierra pantallaBienvenida -->
+
+<!-- BOTÓN FLOTANTE DE MÚSICA (aparece al abrir la invitación) -->
+<button id="btnMusica" class="btn-musica oculto" aria-label="Controlar música">♫</button> <!-- Botón redondo en la esquina inferior -->
+
+<!-- CONTENEDOR PRINCIPAL DE LA INVITACIÓN -->
+<main class="contenedor"> <!-- Limita el ancho en PC para simular vista móvil elegante -->
+
+    <!-- PORTADA PRINCIPAL Y REPRODUCTOR -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección animada al aparecer -->
+        <p class="fecha-top">30 / 01 / 2027</p> <!-- Fecha superior con espacios -->
+        <div class="divisor"><span>◆</span></div> <!-- Línea divisoria con rombo dorado -->
+        <h2 class="titulo-serif">Mis XV Años</h2> <!-- Subtítulo en fuente serif -->
+        <h1 class="titulo-cursivo grande">Erika Danae</h1> <!-- Nombre principal -->
+
+        <!-- Reproductor visual con barritas animadas -->
+        <div class="reproductor" id="reproductorCard"> <!-- Tarjeta del reproductor -->
+            <button id="btnPlayCard" class="btn-play">▶</button> <!-- Botón circular de play/pausa -->
+            <div class="ondas" id="ondasAudio"> <!-- Contenedor de las 5 barras de sonido -->
+                <span></span><span></span><span></span><span></span><span></span> <!-- Cada span es una barrita -->
+            </div> <!-- Cierra ondas -->
+            <p class="texto-reproductor">Click para escuchar<br>mi canción favorita.</p> <!-- Texto descriptivo -->
+        </div> <!-- Cierra reproductor -->
+
+        <!-- Tarjeta del poema -->
+        <div class="tarjeta-poema" data-aos="zoom-in"> <!-- Marco dorado para la frase -->
+            <div class="divisor"><span>◆</span></div> <!-- Adorno superior dentro de la tarjeta -->
+            <p class="poema"> <!-- Texto del poema en cursiva serif -->
+                Quince estrellas bajaron del cielo,<br>
+                trayéndome en su esplendor,<br>
+                quince capullos de rosas,<br>
+                quince jazmines en flor<br>
+                y un ángel con su dulzura,<br>
+                quince años me concedió.
+            </p> <!-- Cierra poema -->
+        </div> <!-- Cierra tarjeta-poema -->
+    </section> <!-- Cierra portada -->
+
+    <!-- 01 / MI FAMILIA -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección de padres y padrinos -->
+        <div class="divisor"><span>◆</span></div> <!-- Divisor superior -->
+        <p class="etiqueta-seccion">01 / MI FAMILIA</p> <!-- Número de sección -->
+        <h2 class="titulo-cursivo mediano">Con la bendición de Dios<br>y el amor de mis padres:</h2> <!-- Encabezado -->
+        <p class="nombres-padres">Wilbert Meneses Loria<br>Johana Medina</p> <!-- Nombres de padres -->
+
+        <h3 class="titulo-cursivo mediano espacio-arriba">Y mis padrinos:</h3> <!-- Subtítulo padrinos -->
+        <div class="grid-padrinos"> <!-- Cuadrícula de 2 columnas -->
+            <div class="tarjeta-padrino"> <!-- Tarjeta pareja 1 -->
+                <span class="estrella">✦</span> <!-- Ícono de estrella dorada -->
+                <p>Hector Medina<br>Daniela Perez Reyes</p> <!-- Nombres pareja 1 -->
+            </div> <!-- Cierra tarjeta 1 -->
+            <div class="tarjeta-padrino"> <!-- Tarjeta pareja 2 -->
+                <span class="estrella">✦</span> <!-- Ícono de estrella dorada -->
+                <p>Domingo Escamilla Escamilla<br>Laura Meneses Loria</p> <!-- Nombres pareja 2 -->
+            </div> <!-- Cierra tarjeta 2 -->
+        </div> <!-- Cierra grid-padrinos -->
+    </section> <!-- Cierra 01 Mi Familia -->
+
+    <!-- 02 / RESERVA LA FECHA -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección de fecha y reloj -->
+        <div class="divisor"><span>◆</span></div> <!-- Divisor -->
+        <p class="etiqueta-seccion">02 / RESERVA LA FECHA</p> <!-- Número de sección -->
+        <p class="texto-cursivo-suave">Te invito a celebrar el día</p> <!-- Texto previo -->
+        <h2 class="fecha-destacada">Sábado 30 de Enero de 2027</h2> <!-- Fecha grande -->
+        <h3 class="titulo-cursivo mediano">Faltan</h3> <!-- Título del reloj -->
+
+        <!-- Contenedor de los 4 bloques de tiempo -->
+        <div class="contador"> <!-- Cuadrícula de 4 columnas -->
+            <div class="caja-tiempo"><span id="dias">00</span><small>DÍAS</small></div> <!-- Días -->
+            <div class="caja-tiempo"><span id="horas">00</span><small>HORAS</small></div> <!-- Horas -->
+            <div class="caja-tiempo"><span id="minutos">00</span><small>MINUTOS</small></div> <!-- Minutos -->
+            <div class="caja-tiempo"><span id="segundos">00</span><small>SEGUNDOS</small></div> <!-- Segundos -->
+        </div> <!-- Cierra contador -->
+
+        <a href="#calendario" class="btn-outline">📅 Agregar al calendario</a> <!-- Botón con borde dorado -->
+    </section> <!-- Cierra 02 Reserva la Fecha -->
+
+    <!-- 03 / LA GALERÍA (Carrusel interactivo con Swiper) -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección del carrusel -->
+        <div class="divisor"><span>◆</span></div> <!-- Divisor -->
+        <p class="etiqueta-seccion">03 / LA GALERÍA</p> <!-- Número de sección -->
+        <h2 class="titulo-cursivo mediano">Mis Momentos</h2> <!-- Título -->
+        <p class="texto-cursivo-suave">Pequeños recuerdos de una gran historia.</p> <!-- Subtítulo -->
+
+        <!-- Estructura obligatoria de Swiper.js -->
+        <div class="swiper mi-carrusel"> <!-- Contenedor principal del carrusel -->
+            <div class="swiper-wrapper"> <!-- Envuelve todas las diapositivas -->
+                <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Foto 1"></div> <!-- Foto de prueba 1 -->
+                <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Foto 2"></div> <!-- Foto de prueba 2 -->
+                <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Foto 3"></div> <!-- Foto de prueba 3 -->
+            </div> <!-- Cierra swiper-wrapper -->
+            <div class="swiper-pagination"></div> <!-- Puntos indicadores abajo -->
+        </div> <!-- Cierra swiper -->
+        <p class="nota-pequena">DESLIZA PARA VER MÁS FOTOS</p> <!-- Indicación para el usuario -->
+    </section> <!-- Cierra 03 La Galería -->
+
+    <!-- 04 / NUESTRO ENCUENTRO -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección de ubicaciones -->
+        <div class="divisor"><span>◆</span></div> <!-- Divisor -->
+        <p class="etiqueta-seccion">04 / NUESTRO ENCUENTRO</p> <!-- Número de sección -->
+        <h2 class="titulo-cursivo mediano">Ceremonia y recepción</h2> <!-- Título -->
+
+        <div class="tarjeta-lugar" data-aos="fade-right"> <!-- Tarjeta de la iglesia -->
+            <h3 class="titulo-cursivo mediano">Ceremonia</h3> <!-- Tipo de evento -->
+            <p class="hora-evento">06:30 pm</p> <!-- Hora -->
+            <p class="nombre-lugar">Nuestra Señora de Guadalupe</p> <!-- Lugar -->
+            <a href="https://maps.google.com" target="_blank" class="btn-dorado">📍 Ver Ubicación</a> <!-- Enlace a Maps -->
+        </div> <!-- Cierra tarjeta iglesia -->
+
+        <div class="tarjeta-lugar" data-aos="fade-left"> <!-- Tarjeta del salón -->
+            <h3 class="titulo-cursivo mediano">Recepción</h3> <!-- Tipo de evento -->
+            <p class="hora-evento">09:30 pm</p> <!-- Hora -->
+            <p class="nombre-lugar">Salón de Eventos "Gran Jardines"</p> <!-- Lugar -->
+            <a href="https://maps.google.com" target="_blank" class="btn-dorado">🗺 Cómo Llegar</a> <!-- Enlace a Maps -->
+        </div> <!-- Cierra tarjeta salón -->
+    </section> <!-- Cierra 04 Nuestro Encuentro -->
+
+    <!-- 05 / PARA CERRAR -->
+    <section class="seccion" data-aos="fade-up"> <!-- Sección final -->
+        <div class="divisor"><span>◆</span></div> <!-- Divisor -->
+        <p class="etiqueta-seccion">05 / PARA CERRAR</p> <!-- Número de sección -->
+
+        <div class="tarjeta-sobres"> <!-- Cuadro de lluvia de sobres -->
+            <div class="icono-sobre">✉</div> <!-- Ícono simple de sobre -->
+            <h3 class="titulo-cursivo mediano">Lluvia de sobres</h3> <!-- Título -->
+            <p>El mejor regalo es compartir este día contigo. Si deseas tener un detalle conmigo, habrá un espacio destinado para una lluvia de sobres.</p> <!-- Mensaje -->
+        </div> <!-- Cierra tarjeta-sobres -->
+
+        <p class="texto-cursivo-suave espacio-arriba">Me encantaría saber que me acompañarás...</p> <!-- Invitación a confirmar -->
+        <a href="https://wa.me/529990000000?text=Hola,%20confirmo%20mi%20asistencia" target="_blank" class="btn-dorado">Confirmar Asistencia →</a> <!-- Botón a WhatsApp -->
+        <h2 class="titulo-cursivo grande espacio-arriba">¡No Faltes!</h2> <!-- Despedida -->
+        <p class="pie-pagina">PRÁCTICA INVITACIÓN · 30.01.2027</p> <!-- Pie de página -->
+    </section> <!-- Cierra 05 Para Cerrar -->
+
+</main> <!-- Cierra contenedor -->
+
+<!-- Scripts de librerías externas (AOS y Swiper) -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script> <!-- Carga AOS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> <!-- Carga Swiper -->
+<!-- Tu archivo JavaScript -->
+<script src="js/script.js"></script> <!-- Carga la lógica personalizada -->
+</body>
+</html>

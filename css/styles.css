@@ -1,0 +1,197 @@
+/* Variables de color y tipografía basadas en tu Figma */
+:root {
+    --bg-vino: #2b0202; /* Color vino oscuro principal */
+    --bg-tarjeta: #3f0808; /* Tono vino ligeramente más claro para tarjetas */
+    --dorado: #d4af37; /* Dorado metálico para bordes e íconos */
+    --dorado-claro: #f3e5ab; /* Dorado claro para degradados y textos */
+    --texto-marfil: #fdfbf7; /* Blanco cálido para lectura cómoda */
+    --fuente-cursiva: 'Great Vibes', cursive; /* Fuente manuscrita */
+    --fuente-serif: 'Cormorant Garamond', serif; /* Fuente clásica */
+}
+
+/* Limpieza de márgenes por defecto en todos los navegadores */
+* {
+    margin: 0; /* Quita margen exterior */
+    padding: 0; /* Quita relleno interior */
+    box-sizing: border-box; /* El borde no agranda las cajas */
+}
+
+body {
+    background-color: var(--bg-vino); /* Aplica el fondo vino */
+    color: var(--texto-marfil); /* Aplica color de texto marfil */
+    font-family: var(--fuente-serif); /* Fuente base de todo el sitio */
+    overflow-x: hidden; /* Evita que la página se mueva hacia los lados en celular */
+}
+
+/* Contenedor central tipo vista móvil */
+.contenedor {
+    max-width: 480px; /* En PC se ve centrado como pantalla de teléfono */
+    margin: 0 auto; /* Centra horizontalmente */
+    padding: 0 20px 60px; /* Espacio a los lados y abajo */
+}
+
+/* Pantalla de bienvenida que cubre todo al entrar */
+.bienvenida {
+    position: fixed; /* Fija sobre toda la ventana */
+    inset: 0; /* Ocupa arriba, abajo, izquierda y derecha (100%) */
+    background: radial-gradient(circle, #4a0404 0%, #240101 100%); /* Degradado vino */
+    display: flex; /* Activa flexbox para centrar */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    text-align: center; /* Centra el texto */
+    z-index: 1000; /* Queda encima de todo */
+    transition: opacity 0.8s ease, transform 0.8s ease; /* Animación suave al cerrarse */
+}
+
+.bienvenida.cerrada {
+    opacity: 0; /* Se vuelve transparente */
+    transform: translateY(-40px); /* Se eleva un poco al desaparecer */
+    pointer-events: none; /* Permite hacer clic en lo que está debajo */
+}
+
+.bienvenida-contenido { padding: 30px; max-width: 380px; } /* Relleno interno */
+.subtitulo-chico { letter-spacing: 3px; color: var(--dorado-claro); font-size: 0.8rem; margin-bottom: 12px; } /* Espaciado entre letras */
+.frase-bienvenida { margin: 16px 0 28px; font-style: italic; font-size: 1.1rem; line-height: 1.5; } /* Estilo de la frase */
+
+/* Estructura de cada sección */
+.seccion {
+    padding: 50px 0; /* Espacio arriba y abajo */
+    text-align: center; /* Todo centrado */
+}
+
+/* Línea divisoria con rombo en medio */
+.divisor {
+    display: flex; /* Pone líneas y rombo en fila */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    gap: 12px; /* Separación entre líneas y rombo */
+    margin-bottom: 18px; /* Espacio inferior */
+    color: var(--dorado); /* Color del rombo */
+}
+.divisor::before, .divisor::after {
+    content: ""; /* Crea las dos líneas */
+    height: 1px; /* Grosor fino */
+    width: 60px; /* Largo de cada línea */
+    background: var(--dorado); /* Color dorado */
+}
+
+/* Tipografías */
+.etiqueta-seccion { font-size: 0.75rem; letter-spacing: 3px; color: var(--dorado-claro); margin-bottom: 14px; } /* Ej: 01 / MI FAMILIA */
+.titulo-cursivo { font-family: var(--fuente-cursiva); color: var(--dorado-claro); font-weight: 400; line-height: 1.2; } /* Estilo cursivo */
+.titulo-cursivo.grande { font-size: 3.4rem; margin: 10px 0; } /* Tamaño grande para el nombre */
+.titulo-cursivo.mediano { font-size: 2.1rem; margin-bottom: 10px; } /* Tamaño para subtítulos */
+.titulo-serif { font-size: 2rem; font-weight: 400; color: var(--dorado-claro); } /* Título Mis XV Años */
+.texto-cursivo-suave { font-style: italic; font-size: 1.15rem; margin-bottom: 14px; } /* Textos en cursiva */
+.fecha-top { letter-spacing: 4px; font-size: 0.85rem; margin-bottom: 14px; } /* Fecha superior */
+.espacio-arriba { margin-top: 26px; } /* Utilidad para separar bloques */
+
+/* Botones dorados */
+.btn-dorado {
+    display: inline-block; /* Permite padding en enlaces <a> */
+    background: linear-gradient(135deg, var(--dorado-claro), var(--dorado)); /* Degradado dorado metálico */
+    color: #2b0202; /* Texto vino oscuro para alto contraste */
+    padding: 12px 28px; /* Tamaño del botón */
+    border-radius: 999px; /* Bordes totalmente redondeados */
+    border: none; /* Sin borde extra */
+    text-decoration: none; /* Quita el subrayado en enlaces */
+    font-family: var(--fuente-serif); /* Fuente serif */
+    font-weight: 600; /* Texto semi-negrita */
+    font-size: 1rem; /* Tamaño de letra */
+    cursor: pointer; /* Mano al pasar el mouse */
+    transition: transform 0.25s ease; /* Suavidad al presionar */
+}
+.btn-dorado:hover { transform: scale(1.04); } /* Crece ligeramente al pasar el cursor */
+
+.btn-outline {
+    display: inline-block; /* Botón tipo borde */
+    border: 1px solid var(--dorado); /* Borde fino dorado */
+    color: var(--dorado-claro); /* Texto dorado */
+    padding: 10px 24px; /* Relleno */
+    border-radius: 999px; /* Redondeado */
+    text-decoration: none; /* Sin subrayado */
+    margin-top: 22px; /* Separación superior */
+}
+
+/* Reproductor de música */
+.reproductor {
+    display: flex; /* Elementos en fila */
+    align-items: center; /* Centrados verticalmente */
+    justify-content: center; /* Centrados horizontalmente */
+    gap: 14px; /* Espacio entre elementos */
+    border: 1px solid var(--dorado); /* Borde dorado */
+    border-radius: 999px; /* Forma de cápsula */
+    padding: 10px 20px; /* Relleno interno */
+    margin: 26px auto; /* Centrado vertical y horizontal */
+    background: rgba(63, 8, 8, 0.5); /* Fondo semitransparente */
+}
+.btn-play {
+    width: 44px; height: 44px; /* Botón circular */
+    border-radius: 50%; /* Círculo perfecto */
+    border: none; /* Sin borde */
+    background: linear-gradient(135deg, var(--dorado-claro), var(--dorado)); /* Dorado */
+    color: #2b0202; /* Ícono vino */
+    font-size: 1rem; /* Tamaño del ícono */
+    cursor: pointer; /* Cursor interactivo */
+}
+.ondas { display: flex; align-items: center; gap: 4px; height: 28px; } /* Contenedor de barras */
+.ondas span { width: 3px; height: 10px; background: var(--dorado); border-radius: 3px; transition: height 0.2s; } /* Barra inactiva */
+.ondas.activas span { animation: ecualizador 0.8s ease-in-out infinite alternate; } /* Animación cuando suena */
+.ondas.activas span:nth-child(2) { animation-delay: 0.2s; } /* Desfase barra 2 */
+.ondas.activas span:nth-child(3) { animation-delay: 0.4s; } /* Desfase barra 3 */
+.ondas.activas span:nth-child(4) { animation-delay: 0.1s; } /* Desfase barra 4 */
+.ondas.activas span:nth-child(5) { animation-delay: 0.3s; } /* Desfase barra 5 */
+@keyframes ecualizador { from { height: 6px; } to { height: 26px; } } /* Movimiento de las barras */
+.texto-reproductor { text-align: left; font-size: 0.9rem; line-height: 1.2; } /* Texto del reproductor */
+
+/* Botón flotante de música */
+.btn-musica {
+    position: fixed; /* Se mantiene fijo al hacer scroll */
+    bottom: 20px; right: 20px; /* Esquina inferior derecha */
+    width: 48px; height: 48px; /* Tamaño circular */
+    border-radius: 50%; /* Círculo */
+    border: 1px solid var(--dorado); /* Borde dorado */
+    background: var(--bg-tarjeta); /* Fondo vino */
+    color: var(--dorado-claro); /* Nota musical dorada */
+    font-size: 1.2rem; /* Tamaño de la nota */
+    z-index: 900; /* Encima del contenido */
+    cursor: pointer; /* Mano al pasar el mouse */
+}
+.btn-musica.girando { animation: girar 6s linear infinite; } /* Gira cuando reproduce */
+.oculto { display: none; } /* Oculta el botón antes de abrir la invitación */
+@keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } /* Rotación completa */
+
+/* Tarjetas generales */
+.tarjeta-poema, .tarjeta-lugar, .tarjeta-sobres {
+    background: var(--bg-tarjeta); /* Fondo vino más claro */
+    border: 1px solid rgba(212, 175, 55, 0.5); /* Borde dorado sutil */
+    border-radius: 14px; /* Esquinas redondeadas */
+    padding: 26px 20px; /* Relleno */
+    margin-top: 20px; /* Separación superior */
+}
+.poema { font-style: italic; font-size: 1.15rem; line-height: 1.7; } /* Lectura aireada */
+
+/* Familia y Padrinos */
+.nombres-padres { font-size: 1.35rem; line-height: 1.5; margin-top: 8px; } /* Nombres de padres */
+.grid-padrinos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; } /* Dos columnas */
+.tarjeta-padrino { background: var(--bg-tarjeta); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; padding: 16px 10px; font-size: 0.95rem; } /* Estilo de cada pareja */
+.estrella { display: block; color: var(--dorado-claro); margin-bottom: 8px; font-size: 1rem; } /* Estrella arriba de nombres */
+
+/* Cuenta regresiva */
+.fecha-destacada { font-size: 1.7rem; color: var(--dorado-claro); font-weight: 400; margin-bottom: 18px; } /* Fecha */
+.contador { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; } /* 4 columnas */
+.caja-tiempo { background: var(--bg-tarjeta); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; padding: 14px 4px; } /* Caja individual */
+.caja-tiempo span { display: block; font-size: 1.8rem; color: var(--dorado-claro); line-height: 1; } /* Número */
+.caja-tiempo small { font-size: 0.65rem; letter-spacing: 1px; } /* Texto DÍAS/HORAS */
+
+/* Carrusel Swiper */
+.mi-carrusel { width: 100%; padding-bottom: 34px; margin-top: 16px; } /* Espacio inferior para los puntos */
+.mi-carrusel .swiper-slide img { width: 100%; height: 340px; object-fit: cover; border-radius: 14px; border: 1px solid var(--dorado); } /* Fotos uniformes */
+.swiper-pagination-bullet { background: var(--dorado-claro); opacity: 0.4; } /* Puntos inactivos */
+.swiper-pagination-bullet-active { background: var(--dorado); opacity: 1; } /* Punto activo */
+.nota-pequena { font-size: 0.7rem; letter-spacing: 2px; opacity: 0.8; margin-top: 6px; } /* Indicación */
+
+/* Lugares y Cierre */
+.hora-evento { color: var(--dorado-claro); letter-spacing: 2px; margin-bottom: 6px; } /* Hora */
+.nombre-lugar { font-size: 1.25rem; margin-bottom: 18px; } /* Nombre del lugar */
+.icono-sobre { font-size: 2rem; color: var(--dorado-claro); margin-bottom: 8px; } /* Ícono de sobre */
+.pie-pagina { font-size: 0.75rem; letter-spacing: 3px; color: var(--dorado-claro); margin-top: 24px; opacity: 0.8; } /* Texto inferior */
